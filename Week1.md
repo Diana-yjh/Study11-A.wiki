@@ -5,7 +5,7 @@ Optional Binding
 
 #### 상품리스트 
 ```swift
-var productList: [String?]? = ["볼펜", "텀블러", "다이어리", "에코백", "머그컵", "후드집업"]
+var productList: [String?] = ["볼펜", "텀블러", "다이어리", "에코백", "머그컵", "후드집업"]
 ```
 
 1. if let
