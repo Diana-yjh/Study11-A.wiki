@@ -86,6 +86,37 @@ override func viewDidLoad() {
 <details>
 <summary>2. Diana</summary>
 
+```swift
+override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(didReceiveRegisterInfo),
+                                               name: Notification.Name("RegisterNotification"),
+                                               object: nil)
+    }
+
+    @IBAction func hitRegisterButton(_ sender: Any) {
+        register()
+    }
+    
+    func register() {
+        ~
+        
+        let registrant = Registrant(name: nameText, phoneNumber: phoneNumberText)
+        NotificationCenter.default.post(name: Notification.Name("RegisterNotification"), object: nil, userInfo: nil)
+    }
+    
+    @objc func didReceiveRegisterInfo(_ notification: Notification) {
+        guard let lastRegistrantContent = registrantList.last else {
+            print("등록된 값을 한번 더 확인 해 주세요!")
+            return
+        }
+        
+        nameLabel.text = lastRegistrantContent.name
+        phoneNumberLabel.text = lastRegistrantContent.phoneNumber
+    }
+```
 </details>
 
 <details>
@@ -117,7 +148,7 @@ override func viewDidLoad() {
 
 ## 📖 참고자료
 1. [왜 _sender: Any 인가?](https://stackoverflow.com/questions/61061498/is-there-a-reason-to-ever-choose-sender-any-when-creating-an-ibaction-in-swift)
-2. Notification Center는 왜 어려운가?
+2. [Notification Center는 왜 어려운가?](https://developer.apple.com/documentation/foundation/notificationcenter)
 3. Custom View란 무엇입니까?
 4. [Cocoa란?](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaFundamentals/WhatIsCocoa/WhatIsCocoa.html)
-
+5. [MVC](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/Model-View-Controller/Model-View-Controller.html#//apple_ref/doc/uid/TP40010810-CH14)
