@@ -4,10 +4,9 @@
 1. 클래스 다이어그램을 통해 타입간의 관계를 파악할 수 있다.
 2. 시퀀스 다이어그램을 통해 객체간의 소통 방식(흐름)을 파악할 수 있다.
 
-**클래스 다이어그램의 관계를 쉽게 이해하기**
+✔️ **클래스 다이어그램의 관계를 쉽게 이해하기**
 - 의존 관계(참조)는 'uses'로 쉽게 이해할 수 있다.<br>
-: A클래스 내부의 메서드 매개변수로 B클래스를 참조하여 사용하는 경우 A class uses B class를 의미한다.
-// 일단 여기서 보류
+: A클래스 내부의 메서드 매개변수로 B클래스를 참조하여 사용하거나, Return 값으로 B클래스를 사용하는 경우 A class uses B class를 의미한다.
 
 - 일반화(상속)는 'is a'로 쉽게 이해할 수 있다.<br>
 : A클래스(부모클래스)에서 B클래스(자식클래스)로 상속한 경우 B class is a A class 의 의미이다.
@@ -111,3 +110,7 @@ customer1.buy(.latte, at: ediya)
 
 ## 📰 참고자료
 [David Wu, Class Diagram to convey the Delegate Pattern, Medium](<https://itnext.io/class-diagram-to-convey-the-delegate-pattern-bca0a8b28d2d>)
+
+- - -
+## 👒 프롤로그
+<img src="https://github.com/Diana-yjh/Study11-A/assets/139211436/6b8b2949-30b5-4f86-87fe-e8e9a7d9bbac" width="400" />
