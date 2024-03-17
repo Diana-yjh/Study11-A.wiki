@@ -209,19 +209,20 @@ class ViewController: UIViewController {
 ## 🔍 고민했던 부분
 1. JSON 파일 데이터 추출하는 방법 2가지
  - Bundle URL 이용
+```swift
+let url = Bundle.main.url(forResource: "myJson", withExtension: "json") ?? URL(fileURLWithPath: "")
+        let data = try? Data(contentsOf: url)
+        
+        let decoder = JSONDecoder()
+        campers = try! decoder.decode([Camper].self, from: data!)
+```
  - Assets 폴더에 json 파일을 넣어서 활용
+```swift
+let decoder = JSONDecoder()
+        guard let dataAsset: NSDataAsset = NSDataAsset(name: "saturday") else {
+            return
+        }
+```
 
 2. 구조체 프로퍼티 네임과 CodingKeys 열거형 내부의 케이스 네임이 동일해야 한다. 동일하지 않으면 에러 발생한다. 
-```swift
-struct CamperInformation: Codable {
-    let name: String
-    let camperGeneration: Int
-    let phoneNumber: String
-    
-    enum CodingKeys: String, CodingKey {
-        case name
-        case camperGeneration = "camper_generation"
-        case phoneNumber = "phone_number"
-    }
-}
-```
+<img width="834" alt="image" src="https://github.com/Diana-yjh/Study11-A/assets/154333967/6569398e-8243-4778-9f04-96dea5a5b9e4">
