@@ -26,7 +26,15 @@ protocol Chargable {
 ✅ Danny
 <details>
 <summary>Chargable 프로토콜 타입 코드</summary>
+```swift
+typealias WattPerHour = Int
+typealias Watt = Int
 
+protocol Chargeable {
+    var maximumWattPerHour: WattPerHour { get }
+    func convert(chargeableWattPerHour: WattPerHour) -> WattPerHour
+}
+```
 </details>
 </br>
 
@@ -94,6 +102,42 @@ let charger96Wh = Charger(maximumWattPerHour: 96)
 <details>
 <summary>MacBook, Charger 구조체 타입 코드</summary>
 
+```swift
+//MacBook.swift
+
+struct MacBook: Portable {
+    let permitChargeWattPerHour: WattPerHour
+    let currentStoredBatterySize: WattPerHour
+    let maxBatterySize: WattPerHour = 100
+    
+    func chargeBattery(charger: Chargeable) {
+        let chargerWattPerHour = charger.convert(chargeableWattPerHour: permitChargeWattPerHour)
+        let needChargeWattPerHour = maxBatterySize - currentStoredBatterySize
+        let chargeHour = Double(needChargeWattPerHour) / Double(chargerWattPerHour)
+        print("충전에 걸린 시간은 약 \(chargeHour)시간 입니다.")
+    }
+}
+
+// Charger.swift
+
+import Foundation
+
+struct Charger: Chargeable, Portable {
+    var maximumWattPerHour: WattPerHour
+    
+    func convert(chargeableWattPerHour: WattPerHour) -> WattPerHour {
+        if chargeableWattPerHour <= maximumWattPerHour {
+            return chargeableWattPerHour
+        } else {
+            return maximumWattPerHour
+        }
+    }
+}
+
+let charger1 = Charger(maximumWattPerHour: 5)
+let charger2 = Charger(maximumWattPerHour: 18)
+
+```
 
 
 </details>
@@ -158,14 +202,30 @@ struct Bag {
 
 ✅ Danny
 <details>
-<summary></summary>
+<summary>Bag 구조체 타입, Protable 프로토콜 타입 코드</summary>
+
+```swift
+protocol Portable {}
+
+struct Bag {
+    private var items: [Portable] = []
+    
+    mutating func put(item: Portable) {
+        items.append(item)
+    }
+    
+    func showItems() {
+        print(items)
+    }
+}
+```
 
 </details>
 </br>
 
 ✅ Gray
 <details>
-<summary></summary>
+<summary>Bag 구조체 타입, Protable 프로토콜 타입 코드</summary>
 
 ```swift
 
@@ -176,5 +236,10 @@ struct Bag {
 
 
 ## 🔍 고민했던 부분
-1. git merge 충돌 이슈에 대한 고민
+1. Protocol은 왜 사용해야하고, 어떻게 사용될까요?
+ - 메서드, 프로퍼티 그리고 특정 작업이나 기능의 부분이 적합하게 사용할 수 있도록 다른 요구사항을 받을 수 있는 청사진을 만들기 때문에 프로토콜을 사용해야 합니다. 
+2. 왜 POP(Protocol Oriented Programming)를 활용하면 협업이 쉬워진다고 이야기하는 것일까요?
+ - 실체화된 타입이 아닌 Protocol을 통해 추상화한 타입에 의존하게해 상위 계층이 하위 계층의 구현으로부터 독립되게 할 수 있어 모듈의 분리가 용이해지기 때문에 협업에 용이하다.
+3. git merge 충돌 이슈에 대한 고민
+ - MacBook 브랜치와 Charger 브랜치를 main 브랜치에 merge를 할 때, MacBook 프로젝트와 Charger 프로젝트에 명시되어 있는 내용이 상이하기 때문에 merge 충돌 이슈가 발생했었습니다. 이를 해결하기 위해서는 해당 프로젝트 디렉터리에 있는 project.pbxproj를 편집기를 통해서 충돌되는 내용을 수동으로 넣어줘야만 정상적으로 머지를 할 수 있게 되었습니다.
 
