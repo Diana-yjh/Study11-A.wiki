@@ -26,6 +26,7 @@ protocol Chargable {
 ✅ Danny
 <details>
 <summary>Chargable 프로토콜 타입 코드</summary>
+
 ```swift
 typealias WattPerHour = Int
 typealias Watt = Int
