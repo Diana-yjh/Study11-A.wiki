@@ -104,7 +104,35 @@ func requestProductDeleteURI(productID: Int) {
 
 
 ```swift
-
+func getProductList() {
+    var urlComponents = URLComponents(string: "http://openmarket.yagom-academy.kr/api/products")
+    let pageNo = URLQueryItem(name: "page_no", value: "1")
+    let itemsPerPage = URLQueryItem(name: "items_per_page", value: "5")
+    
+    urlComponents?.queryItems = [pageNo, itemsPerPage]
+    
+    if let url = urlComponents?.url {
+        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+            if let error = error {
+                print(error.localizedDescription)
+            }
+            
+            guard let httpResponse = response as? HTTPURLResponse,
+                  (200...299).contains(httpResponse.statusCode) else {
+                print("do not success HTTP response")
+                return
+            }
+            
+            if let data,
+               let stringData = String(data: data, encoding: .utf8) {
+                print(stringData)
+            }
+        }
+        task.resume()
+    } else {
+        return
+    }
+}
 ```
 
 
@@ -116,7 +144,44 @@ func requestProductDeleteURI(productID: Int) {
 
 
 ```swift
-
+func checkItemDeleteURI() {
+    let input = ItemDeleteURI(secret: "soobak1234")
+    guard let uploadData = try? JSONEncoder().encode(input) else {
+        return
+    }
+    
+    //URL
+    let url = URL(string: "http://openmarket.yagom-academy.kr/api/products/72/archived")
+    
+    //URLRequest 객체 정의
+    var request = URLRequest(url: url!)
+    request.httpMethod = "POST"
+    
+    //HTTP메시지 헤더
+    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    request.addValue("c5b13912-43b9-11ed-8b9b-0956155ef06a", forHTTPHeaderField: "identifier")
+    
+    //URLSession 통해 전송, 응답 처리
+    let task = URLSession.shared.uploadTask(with: request, from: uploadData) { (data, response, error) in
+        if let error = error {
+            print(error.localizedDescription)
+            return
+        }
+        
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            print("do not success HTTP response")
+            return
+        }
+        
+        print("상품 삭제 URL 조회 성공👋")
+        if let data,
+           let stringData = String(data: data, encoding: .utf8) {
+            print(stringData)
+        }
+    }
+    task.resume()
+}
 ```
 
 
