@@ -171,7 +171,7 @@ class ViewController: UIViewController {
 </details>
 </br>
 
-## 🍎 냠냠, 더 알아보기
+## 🍋 냠냠, 더 알아보기
 __: URLRequest의 캐시 정책__
 - URLRequest에도 캐시 정책을 설정할 수 있으며, 그 정책에 따라 캐싱을 자동으로 하게됩니다. 그렇다면 URLRequest는 기본적으로 어떤 캐시 정책을 가지고 있을까요?
     - default policy는 `.useProtocolCachePolicy`이다
