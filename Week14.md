@@ -186,3 +186,8 @@ __: URLRequest의 캐시 정책__
 - 그런데 위의 실험에서 제시한 이미지 URL을 URLRequest에 담아서 요청을 할 경우, 이미지가 자동으로 캐싱이 되지 않는 것을 확인할 수 있습니다. 그 이유는 무엇일까요?
     - request에 대한 response만 캐싱했을 뿐, 이미지에 대해서는 캐싱하지 않았기 때문이다.
     - raw data를 UIImage로 매번 변환하는데 드는 비용을 줄이고 싶다면, 변환이 완료된 UIImage를 캐싱하면 된다.
+
+## 📖 참고 자료
+[HTTP caching behavior](https://developer.apple.com/documentation/foundation/nsurlrequest/cachepolicy/useprotocolcachepolicy#2994181)  
+[How to cache data using NSCache](https://www.hackingwithswift.com/example-code/system/how-to-cache-data-using-nscache)  
+[Image Caching with URLCache](https://levelup.gitconnected.com/image-caching-with-urlcache-4eca5afb543a)  
