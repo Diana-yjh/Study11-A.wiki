@@ -34,7 +34,6 @@ final class LogInViewController: UIViewController {
     ...
 
     @IBAction func tapLogInButton(_ sender: UIButton) {
-
         guard pwTextField.text == UserDefaults.standard.string(forKey: "password") else {
             return
         }
