@@ -62,7 +62,30 @@ final class LogInViewController: UIViewController {
 <summary>UserDefault를 활용한 Password의 저장</summary>
 
 ```swift
+//LoginViewController.swift
+@IBAction func addNewPassword(_ sender: Any) {
+    //UserDefault
+    guard let password = pwTextField.text else {
+        return
+    }
+    UserDefaults.standard.setValue(password, forKey: "password")
+}
 
+@IBAction func tapLogInButton(_ sender: Any) {
+    guard let diaryViewController = diaryViewController else { return }
+    guard let password = pwTextField.text else {
+        return
+    }
+    
+    let storedPassword = UserDefaults.standard.string(forKey: "password")
+    
+    if storedPassword == password {
+        diaryViewController.modalPresentationStyle = .fullScreen
+        present(diaryViewController, animated: true)
+    } else {
+        print("비밀번호 틀렸습니다.")
+    }
+}
 ```
 
 </details>
