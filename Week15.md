@@ -244,6 +244,6 @@ struct KeychainManager {
 </br>
 
 ## 📖 참고 자료
-[HTTP caching behavior](https://developer.apple.com/documentation/foundation/nsurlrequest/cachepolicy/useprotocolcachepolicy#2994181)  
-[How to cache data using NSCache](https://www.hackingwithswift.com/example-code/system/how-to-cache-data-using-nscache)  
-[Image Caching with URLCache](https://levelup.gitconnected.com/image-caching-with-urlcache-4eca5afb543a)  
+[Adding a password to the keychain](https://developer.apple.com/documentation/security/keychain_services/keychain_items/adding_a_password_to_the_keychain)  
+[Searching for keychain items](https://developer.apple.com/documentation/security/keychain_services/keychain_items/searching_for_keychain_items)  
+[Updating and deleting keychain items](https://developer.apple.com/documentation/security/keychain_services/keychain_items/updating_and_deleting_keychain_items)  
