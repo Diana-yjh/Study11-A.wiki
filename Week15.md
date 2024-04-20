@@ -123,7 +123,7 @@ KeyChain에 저장된 Data를 꺼내오는 방법을 확인해봅시다.
 
 ✅ Prism
 <details>
-<summary>UserDefault를 활용한 Password의 저장</summary>
+<summary>KeyChain을 활용한 비밀번호를 저장 및 검증</summary>
 
 ```swift
 // KeychainManager.swift
@@ -183,7 +183,37 @@ struct KeychainManager {
 <summary>KeyChain을 활용한 비밀번호를 저장 및 검증</summary>
 
 ```swift
+// LoginViewController.swift
+func registPassword() throws {
+    let account = credentials?.username
+    let password = credentials?.password.data(using: String.Encoding.utf8)
+    let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                kSecAttrAccount as String: account!,
+                                kSecValueData as String: password!]
+    let status = SecItemAdd(query as CFDictionary, nil)
+    guard status == errSecSuccess else { throw KeyChainError.unhandledError }
+    
+}
 
+func checkPassword() throws -> String {
+    let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                kSecMatchLimit as String: kSecMatchLimitOne,
+                                kSecReturnAttributes as String: true,
+                                kSecReturnData as String: true]
+    
+    var item: CFTypeRef?
+    let status = SecItemCopyMatching(query as CFDictionary, &item)
+    guard status != errSecItemNotFound else { throw KeyChainError.noPassword }
+    guard status == errSecSuccess else { throw KeyChainError.unhandledError }
+    
+    guard let existingItem = item as? [String : Any],
+          let passwordData = existingItem[kSecValueData as String] as? Data,
+    let password = String(data: passwordData, encoding: String.Encoding.utf8) else {
+        throw KeyChainError.unhandledError
+    }
+    
+    return password
+}
 ```
 
 </details>
@@ -237,7 +267,18 @@ struct KeychainManager {
 <summary>KeyChain을 활용한 비밀번호를 저장 및 검증</summary>
 
 ```swift
-
+//passwordViewController
+func updateItemOnKeyChain(password: String) {
+    let previousQuery: [String: Any] = [kSecClass as String: kSecClassGenericPassword]
+    
+    let newPassword = password.data(using: .utf8)
+    let updateQuery: [String: Any] = [kSecValueData as String: newPassword!]
+    let status = SecItemUpdate(previousQuery as CFDictionary, updateQuery as CFDictionary)
+    
+    guard status == errSecSuccess else {
+        return
+    }
+}
 ```
 
 </details>
