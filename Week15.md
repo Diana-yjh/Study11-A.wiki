@@ -28,53 +28,29 @@ __: 각 View 역할 이해 및 UserDefault를 활용한 Password의 저장__
 <summary>UserDefault를 활용한 Password의 저장</summary>
 
 ```swift
-// KeychainManager.swift
+// LogInViewController.swift
+final class LogInViewController: UIViewController {
+    ...
 
-enum KeychainError: Error {
-    case noPasword
-    case unexpectedPasswordData
-    case unhandledError(status: OSStatus)
-}
+    @IBAction func tapLogInButton(_ sender: UIButton) {
 
-struct KeychainManager {
-    static func searchKeychainPassword(id: String) throws -> String {
-        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                    kSecAttrAccount as String: id,
-                                    kSecReturnAttributes as String: true,
-                                    kSecReturnData as String: true]
-        
-        var item: CFTypeRef?
-        let status = SecItemCopyMatching(query as CFDictionary, &item)
-        
-        guard status != errSecItemNotFound else {
-            throw KeychainError.noPasword
-        }
-        
-        guard status == errSecSuccess else {
-            throw KeychainError.unhandledError(status: status)
-        }
-        
-        guard let item = item as? [String: Any],
-              let passwordData = item[kSecValueData as String] as? Data,
-              let password = String(data: passwordData, encoding: .utf8) else {
-            throw KeychainError.unexpectedPasswordData
-        }
-        
-        return password
-    }
-    
-    static func addKeychainPassword(id: String, password: String) {
-        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                    kSecAttrAccount as String: id,
-                                    kSecValueData as String: password.data(using: .utf8)!]
-        
-        let status = SecItemAdd(query as CFDictionary, nil)
-        
-        guard status == errSecSuccess else {
+        guard pwTextField.text == UserDefaults.standard.string(forKey: "password") else {
             return
         }
+
+        guard let diaryViewController = diaryViewController else {
+            return
+        }
+        
+        diaryViewController.modalPresentationStyle = .fullScreen
+        present(diaryViewController, animated: true)
+    }
+
+    @IBAction func addNewPassword(_ sender: UIButton) {
+        UserDefaults.standard.setValue(pwTextField.text, forKey: "password")
     }
 }
+
 ```
 
 </details>
