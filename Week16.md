@@ -19,6 +19,42 @@ RandomImageDownLoader 는 URLSession을 활용하여 이미지를 다운로드�
 <summary>Completion Handler를 사용한 코드 리팩토링</summary>
 
 ```swift
+// ViewController.swift
+
+class ViewController: UIViewController {
+    @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var downloadLabel: UILabel!
+    
+    let downloader = RandomImageDownLoader()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        imageView.backgroundColor = .lightGray
+    }
+
+    @IBAction func downloadImageButton(_ sender: UIButton) {
+        self.downloadLabel.text = "이미지를 다운로드 중입니다..."
+        
+        Task {
+            do {
+                let image = try await downloader.download()
+                
+                imageView.image = image
+                downloadLabel.text = "다운로드 완료!"
+            } catch ImageDownloadError.someError {
+                downloadLabel.text = "이미지 다운로드에 실패했습니다 ㅜ"
+                print("Error occured while download image")
+            } catch {
+                downloadLabel.text = "알 수 없는 오류가 발생했습니다"
+                print("Unknown error occured")
+            }
+        }
+    }
+}
+```
+
+```swift
 // RandomImageDownloader.swift
 
 struct RandomImageDownLoader {
