@@ -10,6 +10,7 @@ __: async/await로 간단한 프로젝트 리팩터링하기__
 RandomImageDownLoader 는 URLSession을 활용하여 이미지를 다운로드하는 타입으로, completionHandler를 활용하고 있습니다.
 기존에 작성된 프로젝트에서 비동기로 동작하고 있는 코드들을 async와 await를 활용하여 리팩터링해보고 코드가 어떻게 변화하는지 확인해봅시다.
 - 에러를 처리하기 위한 방법에는 어떠한 것들이 있을까요?
+    - async 메서드에서 error를 throw하도록하고 메서드를 호출하는 곳에서 try...catch문으로 예외처리를 해줄 수 있다
 
 <br>
 
